@@ -33,6 +33,7 @@ class CameraSource(ABC):
     def capture(self) -> FramePacket:
         """Capture and return a single FramePacket."""
 
+    @abstractmethod
     def close(self) -> None:
         """Release underlying camera resources."""
 
@@ -127,6 +128,9 @@ class ImageFileCamera(CameraSource):
                     source=f"file:{self.path}",
                 )
 
+    def close(self) -> None:
+        return None
+
 
 class SimulatedCamera(CameraSource):
     """Deterministic simulated camera for testing, CI, and hardware-free demos."""
@@ -191,6 +195,9 @@ class SimulatedCamera(CameraSource):
             source=f"simulated:{scene.get('scene_name', 'scene')}",
             metadata=dict(scene),
         )
+
+    def close(self) -> None:
+        return None
 
 
 def create_camera(

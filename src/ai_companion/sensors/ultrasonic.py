@@ -66,6 +66,7 @@ class DistanceBackend(ABC):
     def read_distance_cm(self) -> float:
         """Measure and return distance to nearest obstacle in centimeters."""
 
+    @abstractmethod
     def close(self) -> None:
         """Clean up GPIO resources."""
 
@@ -131,6 +132,9 @@ class SimulatedUltrasonicBackend(DistanceBackend):
         value = float(self._readings[self._idx % len(self._readings)])
         self._idx += 1
         return value
+
+    def close(self) -> None:
+        return None
 
 
 class UltrasonicSensor:

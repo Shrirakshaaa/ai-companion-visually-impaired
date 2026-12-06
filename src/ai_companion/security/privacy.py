@@ -38,5 +38,5 @@ class PrivacyGuard:
     @staticmethod
     def anonymize_identifier(raw_id: str, salt: str = "ai-companion-local") -> str:
         """Create a deterministic SHA-256 pseudonym for local audit logs."""
-        digest = hashlib.sha256(f"{salt}:{raw_id}".encode("utf-8")).hexdigest()
+        digest = hashlib.sha256(f"{salt}:{raw_id}".encode()).hexdigest()
         return digest[:16]
