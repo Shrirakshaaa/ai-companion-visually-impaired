@@ -57,7 +57,9 @@ class OpenCVCamera(CameraSource):
 
         self._cv2 = cv2
         self._source = source
-        parsed_source: int | str = int(source) if isinstance(source, str) and source.isdigit() else source
+        parsed_source: int | str = (
+            int(source) if isinstance(source, str) and source.isdigit() else source
+        )
         self._cap = cv2.VideoCapture(parsed_source)
         if not self._cap.isOpened():
             raise RuntimeError(f"Unable to open camera source: {source}")
@@ -143,7 +145,9 @@ class SimulatedCamera(CameraSource):
                 {"label": "bus", "confidence": 0.91, "bbox": [180, 120, 480, 380]},
                 {"label": "person", "confidence": 0.87, "bbox": [40, 150, 150, 430]},
             ],
-            "simulated_faces": [{"name": "Bharati", "confidence": 0.89, "bbox": [60, 160, 130, 240]}],
+            "simulated_faces": [
+                {"name": "Bharati", "confidence": 0.89, "bbox": [60, 160, 130, 240]}
+            ],
             "mean_brightness": 135.0,
         },
         {
@@ -166,7 +170,9 @@ class SimulatedCamera(CameraSource):
                 {"label": "door", "confidence": 0.88, "bbox": [240, 80, 410, 420]},
                 {"label": "chair", "confidence": 0.82, "bbox": [490, 250, 610, 450]},
             ],
-            "simulated_faces": [{"name": "Unknown", "confidence": 0.62, "bbox": [290, 110, 360, 200]}],
+            "simulated_faces": [
+                {"name": "Unknown", "confidence": 0.62, "bbox": [290, 110, 360, 200]}
+            ],
             "mean_brightness": 72.0,
         },
     ]

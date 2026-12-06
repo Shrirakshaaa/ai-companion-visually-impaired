@@ -1,4 +1,4 @@
-"""Computer vision modules: camera capture, preprocessing, OCR, object detection, and face recognition."""
+"""Computer vision modules: camera, preprocessing, OCR, object detection, and faces."""
 
 from ai_companion.vision.camera import (
     CameraSource,

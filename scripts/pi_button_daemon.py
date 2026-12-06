@@ -9,7 +9,6 @@ Wiring:
 from __future__ import annotations
 
 import signal
-import sys
 import time
 
 from ai_companion import AICompanionPipeline, load_config

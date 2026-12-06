@@ -27,7 +27,11 @@ class TestUltrasonicSensor(unittest.TestCase):
         far_interval = compute_alert_interval_sec(130.0, cfg)
         near_interval = compute_alert_interval_sec(40.0, cfg)
         critical_interval = compute_alert_interval_sec(15.0, cfg)
-        assert far_interval is not None and near_interval is not None and critical_interval is not None
+        assert (
+            far_interval is not None
+            and near_interval is not None
+            and critical_interval is not None
+        )
         self.assertGreater(far_interval, near_interval)
         self.assertGreater(near_interval, critical_interval)
         self.assertEqual(critical_interval, 0.2)

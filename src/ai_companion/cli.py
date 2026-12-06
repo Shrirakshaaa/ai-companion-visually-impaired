@@ -16,7 +16,10 @@ def build_parser() -> argparse.ArgumentParser:
     """Construct the CLI argument parser."""
     parser = argparse.ArgumentParser(
         prog="ai-companion",
-        description="AI Companion for Visually Impaired: OCR, Object Detection, Face ID, Ultrasonic & Voice.",
+        description=(
+            "AI Companion for Visually Impaired: OCR, Object Detection, "
+            "Face ID, Ultrasonic & Voice."
+        ),
     )
     parser.add_argument(
         "--config",
@@ -46,8 +49,14 @@ def build_parser() -> argparse.ArgumentParser:
     subparsers.add_parser("bus", help="Extract and announce bus numbers and departure times.")
     subparsers.add_parser("detect", help="Detect surrounding objects with spatial direction hints.")
     subparsers.add_parser("face", help="Identify familiar faces from local known_faces store.")
-    subparsers.add_parser("obstacle", help="Check ultrasonic/LiDAR distance and emit safety warning.")
-    subparsers.add_parser("scan", help="Run fused multimodal scan (obstacle + objects + faces + OCR).")
+    subparsers.add_parser(
+        "obstacle",
+        help="Check ultrasonic/LiDAR distance and emit safety warning.",
+    )
+    subparsers.add_parser(
+        "scan",
+        help="Run fused multimodal scan (obstacle + objects + faces + OCR).",
+    )
     subparsers.add_parser("demo", help="Run a complete simulated multimodal walkthrough.")
 
     voice_parser = subparsers.add_parser("voice", help="Run interactive voice command loop.")
@@ -60,7 +69,10 @@ def build_parser() -> argparse.ArgumentParser:
 
     key_parser = subparsers.add_parser(
         "webcam-key",
-        help="Run live OpenCV preview loop triggered by key press (press 'z' to read, 'q' to quit).",
+        help=(
+            "Run live OpenCV preview loop triggered by key press "
+            "(press 'z' to read, 'q' to quit)."
+        ),
     )
     key_parser.add_argument(
         "--key",
@@ -151,7 +163,14 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         elif args.command == "demo":
             print("=== AI Companion Multimodal Simulation Demo ===")
-            for cmd in ("bus number", "read text", "detect object", "identify person", "check obstacle"):
+            demo_cmds = (
+                "bus number",
+                "read text",
+                "detect object",
+                "identify person",
+                "check obstacle",
+            )
+            for cmd in demo_cmds:
                 print(f"\n> Voice Command: {cmd!r}")
                 r = pipeline.handle_command(cmd)
                 print(f"  Intent: {r.intent.value} | Latency: {r.latency_ms} ms")
