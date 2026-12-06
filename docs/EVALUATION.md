@@ -16,7 +16,33 @@ This document summarizes the qualitative and quantitative evaluation criteria fo
 
 ---
 
-## 2. Known Limitations (Observed During Prototyping)
+## 2. Reproducible Pipeline & Parser Benchmarks
+
+Run the built-in benchmark harness to measure orchestration overhead, NLP intent routing accuracy, and bus-schedule extraction F1:
+
+```bash
+python scripts/benchmark.py --iterations 100
+```
+
+Measured baseline (`Python 3.13`, simulated backends, `100` iterations per stage):
+
+| Stage | Mean (ms) | p95 (ms) | Max (ms) |
+| --- | --- | --- | --- |
+| `ocr_read` | `0.084` | `0.202` | `0.679` |
+| `bus_parser` | `0.066` | `0.100` | `0.142` |
+| `object_detect` | `0.024` | `0.032` | `0.110` |
+| `face_id` | `0.022` | `0.047` | `0.163` |
+| `ultrasonic` | `0.020` | `0.042` | `0.091` |
+| `full_scan` | `0.119` | `0.181` | `0.275` |
+
+- **IntentRouter Accuracy (15-utterance evaluation fixture):** `15/15` (`100.0%`)
+- **Transit / Bus-Schedule Parser (fixture evaluation):** `Precision = 1.00`, `Recall = 1.00`, `F1 = 100.0%`
+
+> **Note:** The timings above isolate software orchestration, regex parsing, proximity math, and NLP routing overhead (excluding external camera I/O, Tesseract OCR binary execution, and neural inference latency on hardware).
+
+---
+
+## 3. Known Limitations (Observed During Prototyping)
 
 1. **Lighting & Glare Sensitivity:** OCR accuracy drops significantly under low ambient illumination, harsh shadows, or glossy screen glare. The preprocessing pipeline mitigates moderate contrast loss via `CLAHE`, and explicitly warns the user when `mean_brightness < 65` or `> 220`.
 2. **Handwritten & Stylized Text:** Standard Tesseract (`eng`) performs reliably on printed sans-serif/serif text but degrades on cursive handwriting or heavily skewed text lines.
@@ -26,7 +52,7 @@ This document summarizes the qualitative and quantitative evaluation criteria fo
 
 ---
 
-## 3. Future Engineering Roadmap
+## 4. Future Engineering Roadmap
 
 - **Quantized Edge Inference:** Export object detection models to ONNX / TFLite INT8 / NCNN for sub-150 ms inference on Raspberry Pi 4 / 5.
 - **Offline Multilingual Speech & OCR:** Integrate `Vosk` offline STT + multi-language Tesseract traineddata (`deu`, `kan`, `hin`, `eng`) for non-English environments.

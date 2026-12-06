@@ -32,5 +32,7 @@ jobs:
       - name: Run unit and integration tests
         run: pytest --cov=ai_companion --cov-report=term-missing
 
-      - name: Smoke-test CLI simulation demo
-        run: ai-companion demo
+      - name: Smoke-test CLI simulation demo & benchmark
+        run: |
+          ai-companion demo
+          PYTHONPATH=src:. python scripts/benchmark.py --iterations 20

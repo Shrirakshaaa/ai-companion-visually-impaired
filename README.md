@@ -84,6 +84,7 @@ For detailed module interfaces, data flows, and design decisions, see [docs/ARCH
 │   ├── HARDWARE_SETUP.md         # Raspberry Pi 3B, ESP32-CAM & HC-SR04 wiring guide
 │   └── REFERENCES.md             # Bibliography of 22 surveyed IEEE/academic works
 ├── scripts/
+│   ├── benchmark.py              # Latency & accuracy benchmark harness
 │   ├── demo_pipeline.py          # Standalone multimodal simulation walkthrough
 │   └── pi_button_daemon.py       # Raspberry Pi GPIO 17 button + ultrasonic daemon
 ├── src/ai_companion/
@@ -96,6 +97,7 @@ For detailed module interfaces, data flows, and design decisions, see [docs/ARCH
 │   ├── logging_utils.py          # Structured logging
 │   └── pipeline.py               # Central AICompanionPipeline orchestrator
 ├── tests/                        # Unit & end-to-end integration test suite
+├── Dockerfile                    # Reproducible containerized CLI & edge image
 ├── pyproject.toml                # PEP 621 package metadata & tool configuration
 ├── requirements.txt              # Desktop / core Python dependencies
 └── requirements-pi.txt           # Raspberry Pi GPIO & camera dependencies
@@ -157,6 +159,19 @@ ai-companion webcam-key --key z
 
 # Run Raspberry Pi GPIO push-button + ultrasonic daemon
 python scripts/pi_button_daemon.py
+```
+
+### 4. Run Reproducible Benchmarks
+
+```bash
+python scripts/benchmark.py --iterations 100
+```
+
+### 5. Run with Docker
+
+```bash
+docker build -t ai-companion .
+docker run --rm ai-companion demo
 ```
 
 ---
