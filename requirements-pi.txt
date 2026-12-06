@@ -1,0 +1,4 @@
+# Raspberry Pi 3B / 4 hardware-specific dependencies
+RPi.GPIO>=0.7.1
+gpiozero>=2.0
+# picamera2  # Recommended on Raspberry Pi OS Bookworm+ for CSI camera modules

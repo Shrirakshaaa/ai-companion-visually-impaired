@@ -1,0 +1,18 @@
+# Core computer vision & OCR dependencies
+numpy>=1.26.0
+opencv-python>=4.9.0
+Pillow>=10.2.0
+pytesseract>=0.3.10
+
+# Speech synthesis & voice interaction
+pyttsx3>=2.90
+gTTS>=2.5.1
+SpeechRecognition>=3.10.4
+
+# Object detection & facial recognition (install as needed)
+ultralytics>=8.2.0
+# face-recognition>=1.3.0  # Requires dlib / CMake; optional face matching backend
+
+# Development & testing
+pytest>=8.0.0
+ruff>=0.4.0

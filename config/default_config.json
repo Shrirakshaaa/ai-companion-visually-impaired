@@ -1,0 +1,49 @@
+{
+  "camera": {
+    "source": "0",
+    "backend": "auto",
+    "frame_width": 640,
+    "frame_height": 480,
+    "capture_key": "z",
+    "esp32_stream_url": "http://192.168.4.1:81/stream"
+  },
+  "ocr": {
+    "language": "eng",
+    "psm": 6,
+    "oem": 3,
+    "min_confidence": 40.0,
+    "tesseract_cmd": null,
+    "save_captured_frame": false
+  },
+  "object_detection": {
+    "backend": "auto",
+    "model_path": "yolov8n.pt",
+    "confidence_threshold": 0.45,
+    "max_detections": 5
+  },
+  "face_recognition": {
+    "backend": "auto",
+    "known_faces_dir": "data/known_faces",
+    "tolerance": 0.55
+  },
+  "ultrasonic": {
+    "backend": "auto",
+    "trig_pin": 23,
+    "echo_pin": 24,
+    "warning_distance_cm": 150.0,
+    "danger_distance_cm": 50.0,
+    "critical_distance_cm": 25.0
+  },
+  "audio": {
+    "tts_backend": "auto",
+    "speech_rate": 125,
+    "language": "en",
+    "stt_backend": "auto",
+    "listen_timeout_sec": 5.0
+  },
+  "privacy": {
+    "ephemeral_frames": true,
+    "retention_seconds": 0,
+    "allow_cloud_tts": false
+  }
+}
